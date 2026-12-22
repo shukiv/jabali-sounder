@@ -36,7 +36,7 @@ The sounder is a sibling product, not a greenfield experiment.
 
 ## Stack (verified from jabali2)
 
-- **Backend:** Go 1.27, Gin, GORM + MariaDB driver, go-redis, golang-migrate,
+- **Backend:** Go 1.25, Gin, GORM + MariaDB driver, go-redis, golang-migrate,
   cobra CLI, `slog` logging
 - **Frontend:** React 19, Vite 6, Ant Design 6, TanStack Query, axios,
   react-router 7
