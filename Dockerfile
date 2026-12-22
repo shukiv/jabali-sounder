@@ -17,7 +17,7 @@ COPY manager-ui/ ./
 RUN npm run build
 
 # --- Stage 2: build the static server binary --------------------------------
-FROM golang:1.25-alpine AS build
+FROM golang:1.27.5-alpine3.25 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -33,7 +33,7 @@ RUN CGO_ENABLED=0 go build -tags "embedui,nomsgpack" -trimpath \
       -o /out/jabali-sounder-server ./manager-api/cmd/server
 
 # --- Stage 3: minimal runtime ----------------------------------------------
-FROM alpine:3.20
+FROM alpine:3.25
 # ca-certificates: outbound TLS (update checks, webhooks, managed panels).
 # openssl: generate the encryption key + JWT secret on first run.
 RUN apk add --no-cache ca-certificates openssl \
